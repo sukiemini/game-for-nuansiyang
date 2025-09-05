@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>暖似阳的火龙果矿工 - 手机版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            margin-bottom: 8px;
+            color: #ff4081;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #ff4081, #ff7b42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: #7e57c2;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, #ff4081, #ff7b42, #ffeb3b);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #7e57c2;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff4081;
+        }
+        
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        #gameCanvas {
+            background: linear-gradient(to bottom, #5d4037, #8d6e63);
+            border-radius: 12px;
+            border: 4px solid #6d4c41;
+            width: 100%;
+            height: 40vh;
+            min-height: 250px;
+            max-height: 350px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            touch-action: none;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        button {
+            background: linear-gradient(to bottom, #ff4081, #d81b60);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #ad1457;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        
+        .touch-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .touch-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ff4081, #d81b60);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 0 #ad1457;
+            border: none;
+        }
+        
+        .touch-btn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+        
+        .instructions {
+            background: rgba(126, 87, 194, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+            border: 2px dashed #7e57c2;
+            font-size: 12px;
+        }
+        
+        h3 {
+            color: #ff4081;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+            color: #5d4037;
+        }
+        
+        .character-info {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .character-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #ff4081;
+            border: 3px solid #ff4081;
+            flex-shrink: 0;
+        }
+        
+        .character-text {
+            flex: 1;
+            color: #5d4037;
+            font-size: 12px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ff4081, #d81b60);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 新增动画效果 */
+        @keyframes pull {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .pulling {
+            animation: pull 0.2s infinite;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .info-value {
+                font-size: 18px;
+            }
+            
+            button {
+                padding: 10px 15px;
+                font-size: 14px;
+                min-width: 100px;
+            }
+            
+            .touch-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            #gameCanvas {
+                height: 35vh;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            #gameCanvas {
+                height: 30vh;
+            }
+            
+            .game-info {
+                padding: 8px 12px;
+            }
+        }
+        
+        .orientation-warning {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .orientation-warning i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #ff4081;
+        }
+        
+        @media (max-width: 768px) and (orientation: portrait) {
+            .orientation-warning {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>暖似阳的火龙果矿工</h1>
+        <p class="subtitle">帮助暖似阳收集更多的火龙果，成为更强大的果长！</p>
+    </div>
+    
+    <div class="game-container">
+        <div class="game-info">
+            <div class="info-item">
+                <span class="info-label">关卡</span>
+                <span class="info-value" id="level">1</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">分数</span>
+                <span class="info-value" id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">目标</span>
+                <span class="info-value" id="target">500</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">时间</span>
+                <span class="info-value" id="time">60</span>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+        
+        <div class="controls">
+            <div class="button-row">
+                <button id="startBtn"><i class="fas fa-play"></i> 开始游戏</button>
+                <button id="shootBtn"><i class="fas fa-bullseye"></i> 发射钩子</button>
+            </div>
+            
+            <div class="touch-controls">
+                <button class="touch-btn" id="leftBtn"><i class="fas fa-arrow-left"></i></button>
+                <button class="touch-btn" id="actionBtn"><i class="fas fa-hand-rock"></i></button>
+                <button class="touch-btn" id="rightBtn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>游戏说明</h3>
+            <ul>
+                <li>点击"发射钩子"或按屏幕发射钩子抓取火龙果</li>
+                <li>不同大小的火龙果有不同价值，越大越值钱</li>
+                <li>粉色火龙果是普通品种，小太阳价值更高！</li>
+                <li>在规定时间内达到目标分数即可进入下一关</li>
+                <li>小心石头！它们会减慢你的收集速度</li>
+                <li>抓到小太阳可获得大量分数！</li>
+            </ul>
+        </div>
+        
+        <div class="character-info">
+            <div class="character-avatar">暖</div>
+            <div class="character-text">
+                <strong>暖似阳</strong>是火龙果果园的果长，她的任务是收集足够多的火龙果来制作美味的火龙果沙拉和果汁！帮助她成为最强大的果长！
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+            <div class="social-icon"><i class="fab fa-weibo"></i></div>
+            <div class="social-icon"><i class="fab fa-weixin"></i></div>
+            <div class="social-icon"><i class="fas fa-share-alt"></i></div>
+        </div>
+    </div>
+    
+    <div class="orientation-warning">
+        <i class="fas fa-rotate-right"></i>
+        <h2>请将手机横屏以获得最佳游戏体验</h2>
+        <p>游戏在横屏模式下运行效果更好</p>
+    </div>
+
+    <script>
+        // 游戏画布和上下文
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 调整画布尺寸以适应屏幕
+        function resizeCanvas() {
+            const container = document.querySelector('.canvas-container');
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            
+            // 重新绘制游戏元素
+            if (items && items.length > 0) {
+                items.forEach(item => item.draw());
+            }
+            drawCharacter();
+            drawHook();
+        }
+        
+        // 初始化画布尺寸
+        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas);
+        
+        // 游戏状态变量
+        let gameRunning = false;
+        let score = 0;
+        let targetScore = 500;
+        let level = 1;
+        let timeLeft = 60;
+        let timer;
+        
+        // 钩子变量
+        const hook = {
+            x: canvas.width / 2,
+            y: 50,
+            length: canvas.width * 0.07,
+            angle: Math.PI / 4,
+            rotationSpeed: 0.02,
+            extended: false,
+            extendSpeed: canvas.width * 0.007,
+            retractSpeed: canvas.width * 0.004,
+            currentLength: 0,
+            caughtItem: null,
+            retracting: false,
+            pullOffset: 0
+        };
+        
+        // 物品类
+        class Item {
+            constructor(x, y, size, type, value) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.type = type; // 'pitaya', 'sun', 'rock'
+                this.value = value;
+                this.weight = size / 20;
+                this.rotation = 0;
+                this.caught = false;
+            }
+            
+            draw() {
+                ctx.save();
+                
+                if (this.caught) {
+                    // 被抓取时的位置计算
+                    const hookX = canvas.width / 2 + Math.cos(hook.angle) * hook.currentLength;
+                    const hookY = 50 + Math.sin(hook.angle) * hook.currentLength + hook.pullOffset;
+                    ctx.translate(hookX, hookY);
+                    
+                    // 被抓取时的旋转效果
+                    this.rotation += 0.1;
+                    ctx.rotate(this.rotation);
+                } else {
+                    ctx.translate(this.x, this.y);
+                }
+                
+                if (this.type === 'pitaya') {
+                    // 绘制火龙果
+                    ctx.fillStyle = '#ff5252';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.8, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 绘制鳞片
+                    ctx.fillStyle = '#ffeb3b';
+                    for (let i = 0; i < 8; i++) {
+                        ctx.beginPath();
+                        ctx.ellipse(
+                            Math.cos(i * Math.PI/4) * this.size * 0.7,
+                            Math.sin(i * Math.PI/4) * this.size * 0.7,
+                            this.size * 0.2,
+                            this.size * 0.15,
+                            i * Math.PI/4,
+                            0,
+                            Math.PI * 2
+                        );
+                        ctx.fill();
+                    }
+                    
+                    // 绘制绿叶
+                    ctx.fillStyle = '#4caf50';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -this.size * 0.9, this.size * 0.4, this.size * 0.6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                } else if (this.type === 'sun') {
+                    // 绘制小太阳
+                    ctx.fillStyle = '#ffd700';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 绘制太阳光芒
+                    ctx.strokeStyle = '#ff9800';
+                    ctx.lineWidth = 3;
+                    for (let i = 0; i < 12; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(
+                            Math.cos(i * Math.PI/6) * this.size,
+                            Math.sin(i * Math.PI/6) * this.size
+                        );
+                        ctx.lineTo(
+                            Math.cos(i * Math.PI/6) * (this.size + 10),
+                            Math.sin(i * Math.PI/6) * (this.size + 10)
+                        );
+                        ctx.stroke();
+                    }
+                    
+                    // 绘制太阳笑脸
+                    ctx.fillStyle = '#ff6b00';
+                    ctx.beginPath();
+                    ctx.arc(-this.size/3, -this.size/3, this.size/6, 0, Math.PI * 2);
+                    ctx.arc(this.size/3, -this.size/3, this.size/6, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.beginPath();
+                    ctx.arc(0, this.size/4, this.size/3, 0, Math.PI);
+                    ctx.stroke();
+                    
+                    // 绘制发光效果
+                    ctx.shadowColor = '#ffeb3b';
+                    ctx.shadowBlur = 15;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    
+                } else if (this.type === 'rock') {
+                    // 绘制石头
+                    ctx.fillStyle = '#9e9e9e';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 石头纹理
+                    ctx.strokeStyle = '#757575';
+                    ctx.lineWidth = 1;
+                    for (let i = 0; i < 4; i++) {
+                        ctx.beginPath();
+                        ctx.arc(
+                            Math.cos(i * Math.PI/2) * this.size * 0.5,
+                            Math.sin(i * Math.PI/2) * this.size * 0.5,
+                            this.size * 0.3,
+                            0,
+                            Math.PI * 2
+                        );
+                        ctx.stroke();
+                    }
+                }
+                
+                ctx.restore();
+            }
+        }
+        
+        // 生成游戏物品
+        let items = [];
+        
+        function generateItems() {
+            items = [];
+            
+            // 生成不同大小的火龙果
+            for (let i = 0; i < 8; i++) {
+                const size = 15 + Math.random() * 15;
+                const x = canvas.width * 0.15 + Math.random() * (canvas.width * 0.7);
+                const y = canvas.height * 0.4 + Math.random() * (canvas.height * 0.5);
+                items.push(new Item(x, y, size, 'pitaya', Math.round(size * 2)));
+            }
+            
+            // 生成小太阳
+            for (let i = 0; i < 2; i++) {
+                const size = 20;
+                const x = canvas.width * 0.15 + Math.random() * (canvas.width * 0.7);
+                const y = canvas.height * 0.4 + Math.random() * (canvas.height * 0.5);
+                items.push(new Item(x, y, size, 'sun', 200));
+            }
+            
+            // 生成石头
+            for (let i = 0; i < 4; i++) {
+                const size = 15 + Math.random() * 10;
+                const x = canvas.width * 0.15 + Math.random() * (canvas.width * 0.7);
+                const y = canvas.height * 0.4 + Math.random() * (canvas.height * 0.5);
+                items.push(new Item(x, y, size, 'rock', 0));
+            }
+        }
+        
+        // 绘制网红角色"暖似阳"
+        function drawCharacter() {
+            ctx.save();
+            ctx.translate(canvas.width / 2, 50 + hook.pullOffset);
+            
+            // 头发
+            ctx.fillStyle = '#8d6e63';
+            ctx.beginPath();
+            ctx.arc(0, 0, canvas.width * 0.035, 0, Math.PI, true);
+            ctx.fill();
+            
+            // 脸
+            ctx.fillStyle = '#ffccbc';
+            ctx.beginPath();
+            ctx.arc(0, 0, canvas.width * 0.03, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 眼睛 - 根据是否在拉动物品改变表情
+            ctx.fillStyle = '#5d4037';
+            if (hook.caughtItem) {
+                // 用力拉动的表情
+                ctx.beginPath();
+                ctx.arc(-canvas.width * 0.012, -canvas.width * 0.003, canvas.width * 0.004, 0, Math.PI * 2);
+                ctx.arc(canvas.width * 0.012, -canvas.width * 0.003, canvas.width * 0.004, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // 咬牙的表情
+                ctx.strokeStyle = '#e53935';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-canvas.width * 0.008, canvas.width * 0.008);
+                ctx.lineTo(canvas.width * 0.008, canvas.width * 0.008);
+                ctx.stroke();
+            } else {
+                // 正常表情
+                ctx.beginPath();
+                ctx.arc(-canvas.width * 0.012, -canvas.width * 0.003, canvas.width * 0.004, 0, Math.PI * 2);
+                ctx.arc(canvas.width * 0.012, -canvas.width * 0.003, canvas.width * 0.004, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // 嘴巴
+                ctx.strokeStyle = '#e53935';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, canvas.width * 0.008, canvas.width * 0.008, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+            }
+            
+            // 腮红
+            ctx.fillStyle = '#ff8a80';
+            ctx.globalAlpha = 0.4;
+            ctx.beginPath();
+            ctx.arc(-canvas.width * 0.022, canvas.width * 0.005, canvas.width * 0.008, 0, Math.PI * 2);
+            ctx.arc(canvas.width * 0.022, canvas.width * 0.005, canvas.width * 0.008, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            
+            // 网红蝴蝶结
+            ctx.fillStyle = '#ff4081';
+            ctx.beginPath();
+            ctx.moveTo(-canvas.width * 0.035, -canvas.width * 0.022);
+            ctx.lineTo(-canvas.width * 0.022, -canvas.width * 0.035);
+            ctx.lineTo(-canvas.width * 0.022, -canvas.width * 0.008);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.035, -canvas.width * 0.022);
+            ctx.lineTo(canvas.width * 0.022, -canvas.width * 0.035);
+            ctx.lineTo(canvas.width * 0.022, -canvas.width * 0.008);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 蝴蝶结中心
+            ctx.fillStyle = '#d81b60';
+            ctx.beginPath();
+            ctx.arc(0, -canvas.width * 0.022, canvas.width * 0.008, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+        
+        // 绘制钩子
+        function drawHook() {
+            ctx.save();
+            
+            // 绘制绳子
+            ctx.strokeStyle = '#8d6e63';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 50 + hook.pullOffset);
+            
+            const hookX = canvas.width / 2 + Math.cos(hook.angle) * hook.currentLength;
+            const hookY = 50 + Math.sin(hook.angle) * hook.currentLength + hook.pullOffset;
+            
+            ctx.lineTo(hookX, hookY);
+            ctx.stroke();
+            
+            // 绘制钩子
+            ctx.translate(hookX, hookY);
+            ctx.rotate(hook.angle + Math.PI / 2);
+            
+            ctx.fillStyle = '#ff4081';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-8, 10);
+            ctx.lineTo(8, 10);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 钩子尖
+            ctx.beginPath();
+            ctx.moveTo(0, 10);
+            ctx.lineTo(-5, 20);
+            ctx.lineTo(0, 15);
+            ctx.lineTo(5, 20);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.restore();
+            
+            return {x: hookX, y: hookY};
+        }
+        
+        // 检测碰撞
+        function checkCollision(hookX, hookY) {
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                const dx = hookX - item.x;
+                const dy = hookY - item.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < item.size + 5) {
+                    return item;
+                }
+            }
+            return null;
+        }
+        
+        // 游戏主循环
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制背景
+            ctx.fillStyle = '#5d4037';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制土地
+            ctx.fillStyle = '#6d4c41';
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.2);
+            
+            // 绘制物品
+            items.forEach(item => item.draw());
+            
+            // 绘制角色
+            drawCharacter();
+            
+            // 更新钩子角度
+            if (!hook.extended && !hook.retracting) {
+                hook.angle += hook.rotationSpeed;
+                if (hook.angle > Math.PI * 0.8 || hook.angle < Math.PI * 0.2) {
+                    hook.rotationSpeed = -hook.rotationSpeed;
+                }
+            }
+            
+            // 处理钩子延伸和收回
+            const hookPos = drawHook();
+            
+            if (hook.extended) {
+                if (hook.caughtItem) {
+                    // 收回钩子（抓取到物品）
+                    hook.currentLength -= hook.retractSpeed * (1 - hook.caughtItem.weight / 2);
+                    
+                    // 添加拉动动画效果
+                    hook.pullOffset = Math.sin(Date.now() / 100) * 3;
+                    
+                    if (hook.currentLength <= 0) {
+                        // 物品到达矿工位置
+                        score += hook.caughtItem.value;
+                        document.getElementById('score').textContent = score;
+                        
+                        // 移除被抓到的物品
+                        const index = items.indexOf(hook.caughtItem);
+                        if (index > -1) {
+                            items.splice(index, 1);
+                        }
+                        
+                        hook.extended = false;
+                        hook.caughtItem.caught = false;
+                        hook.caughtItem = null;
+                        hook.pullOffset = 0;
+                    }
+                } else {
+                    // 延伸钩子
+                    hook.currentLength += hook.extendSpeed;
+                    
+                    // 检查是否超出画布底部
+                    if (hookPos.y > canvas.height) {
+                        hook.extended = false;
+                        hook.retracting = true; // 开始回收动画
+                    }
+                    
+                    // 检查碰撞
+                    const collidedItem = checkCollision(hookPos.x, hookPos.y);
+                    if (collidedItem) {
+                        hook.caughtItem = collidedItem;
+                        hook.caughtItem.caught = true;
+                    }
+                }
+            } else if (hook.retracting) {
+                // 回收钩子动画
+                hook.currentLength -= hook.retractSpeed * 1.5;
+                
+                if (hook.currentLength <= 0) {
+                    hook.retracting = false;
+                    hook.currentLength = 0;
+                }
+            }
+            
+            if (gameRunning) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+        
+        // 初始化游戏
+        function initGame() {
+            score = 0;
+            level = 1;
+            targetScore = 500;
+            timeLeft = 60;
+            
+            document.getElementById('score').textContent = score;
+            document.getElementById('level').textContent = level;
+            document.getElementById('target').textContent = targetScore;
+            document.getElementById('time').textContent = timeLeft;
+            
+            // 更新钩子参数以适应新尺寸
+            hook.length = canvas.width * 0.07;
+            hook.extendSpeed = canvas.width * 0.007;
+            hook.retractSpeed = canvas.width * 0.004;
+            
+            generateItems();
+            
+            // 重置钩子
+            hook.angle = Math.PI / 4;
+            hook.extended = false;
+            hook.retracting = false;
+            hook.currentLength = 0;
+            hook.caughtItem = null;
+            hook.pullOffset = 0;
+            
+            gameRunning = true;
+            gameLoop();
+            
+            // 启动计时器
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+        
+        // 结束游戏
+        function endGame() {
+            gameRunning = false;
+            clearInterval(timer);
+            
+            if (score >= targetScore) {
+                alert(`恭喜！你通过了第${level}关！暖似阳感谢你的帮助！`);
+                level++;
+                targetScore += 500;
+                timeLeft = 60;
+                
+                document.getElementById('level').textContent = level;
+                document.getElementById('target').textContent = targetScore;
+                document.getElementById('time').textContent = timeLeft;
+                
+                generateItems();
+                gameRunning = true;
+                gameLoop();
+                
+                // 重启计时器
+                timer = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('time').textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        endGame();
+                    }
+                }, 1000);
+            } else {
+                alert(`游戏结束！你的最终得分：${score}\n暖似阳需要更多火龙果来制作她的特色沙拉！`);
+            }
+        }
+        
+        // 事件监听
+        document.getElementById('startBtn').addEventListener('click', initGame);
+        
+        document.getElementById('shootBtn').addEventListener('click', () => {
+            if (gameRunning && !hook.extended && !hook.retracting) {
+                hook.extended = true;
+            }
+        });
+        
+        // 触摸控制
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            if (gameRunning && !hook.extended && !hook.retracting) {
+                hook.extended = true;
+            }
+        });
+        
+        document.getElementById('leftBtn').addEventListener('click', () => {
+            hook.rotationSpeed = -Math.abs(hook.rotationSpeed);
+        });
+        
+        document.getElementById('rightBtn').addEventListener('click', () => {
+            hook.rotationSpeed = Math.abs(hook.rotationSpeed);
+        });
+        
+        // 触摸屏幕发射
+        canvas.addEventListener('touchstart', function(e) {
+            if (gameRunning && !hook.extended && !hook.retracting) {
+                hook.extended = true;
+                e.preventDefault();
+            }
+        });
+        
+        // 阻止移动端默认行为
+        document.addEventListener('touchmove', function(e) {
+            if (e.target === canvas) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        // 初始绘制
+        window.addEventListener('load', function() {
+            resizeCanvas();
+            generateItems();
+            drawCharacter();
+            drawHook();
+            items.forEach(item => item.draw());
+        });
+    </script>
+</body>
+</html>
